@@ -1,37 +1,213 @@
-<div class="india-clock">
-  <h2><time id="india-time"></time></h2>
-  <div><time id="india-date"></time> (IST)</div>
-  <div>India</div>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon night watch · India</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<script>
-  const timeEl = document.getElementById("india-time");
-  const dateEl = document.getElementById("india-date");
-  const timeZone = "Asia/Kolkata";
+    body {
+      min-height: 100vh;
+      background: #0b0d15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 1rem;
+    }
 
-  function updateClock() {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hour: "numeric",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    }).formatToParts(now);
+    /* glowing laptop-wallpaper card */
+    .india-clock {
+      background: radial-gradient(circle at 20% 30%, #111a28, #07090e);
+      border-radius: 3rem;
+      padding: 3rem 4rem;
+      box-shadow: 
+        0 0 0 1px rgba(0, 255, 200, 0.15),
+        0 0 30px rgba(0, 255, 200, 0.2),
+        0 20px 40px -10px rgba(0, 0, 0, 0.9),
+        inset 0 0 40px rgba(0, 255, 200, 0.08);
+      border: 1px solid rgba(0, 255, 200, 0.3);
+      backdrop-filter: blur(4px);
+      transition: box-shadow 0.3s ease;
+      text-align: center;
+      color: #b0ffe0;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
 
-    const get = type => parts.find(part => part.type === type).value;
-    timeEl.textContent =
-      `${get("hour")}:${get("minute")}:${get("second")} ${get("dayPeriod").toLowerCase()}`;
+    .india-clock:hover {
+      box-shadow: 
+        0 0 0 1px rgba(0, 255, 200, 0.4),
+        0 0 45px rgba(0, 255, 200, 0.4),
+        0 25px 50px -8px #000,
+        inset 0 0 50px rgba(0, 255, 200, 0.15);
+    }
 
-    dateEl.textContent = new Intl.DateTimeFormat("en-GB", {
-      timeZone,
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    }).format(now);
-  }
+    h2 {
+      font-size: 5.5rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+      text-shadow: 
+        0 0 8px #00ffcc,
+        0 0 20px #00ffcc,
+        0 0 40px #00ccaa,
+        0 0 80px #00997a;
+      letter-spacing: 6px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
 
-  updateClock();
-  setInterval(updateClock, 1000);
-</script>
+    /* time element inside h2 */
+    #india-time {
+      display: inline-block;
+      color: #e0fff0;
+      transition: text-shadow 0.2s;
+    }
+
+    /* date line – subtle neon */
+    .india-clock > div:first-of-type {
+      font-size: 1.4rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      color: #a0f0e0;
+      text-shadow: 0 0 6px #00ffcc, 0 0 18px #008b7a;
+      font-weight: 350;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      word-spacing: 4px;
+    }
+
+    #india-date {
+      display: inline-block;
+    }
+
+    /* "India" label – extra glow */
+    .india-clock > div:last-of-type {
+      font-size: 1.8rem;
+      font-weight: 300;
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      margin-top: 1.2rem;
+      color: #b0ffe0;
+      text-shadow: 
+        0 0 10px #00ffcc,
+        0 0 30px #00ccaa,
+        0 0 60px #006b5e;
+      border-top: 1px solid rgba(0, 255, 200, 0.3);
+      padding-top: 1.5rem;
+      display: inline-block;
+      padding-left: 12px;
+      padding-right: 12px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* make time look super crisp */
+    #india-time::before {
+      content: "";
+    }
+
+    /* responsive tweaks for smaller screens */
+    @media (max-width: 600px) {
+      .india-clock {
+        padding: 2rem 1.8rem;
+        border-radius: 2rem;
+      }
+      h2 {
+        font-size: 3.2rem;
+        letter-spacing: 3px;
+      }
+      .india-clock > div:first-of-type {
+        font-size: 1rem;
+        letter-spacing: 1px;
+      }
+      .india-clock > div:last-of-type {
+        font-size: 1.3rem;
+        letter-spacing: 6px;
+        padding-top: 1rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      h2 {
+        font-size: 2.4rem;
+        letter-spacing: 2px;
+      }
+      .india-clock > div:last-of-type {
+        font-size: 1rem;
+        letter-spacing: 4px;
+      }
+    }
+
+    /* subtle animation for the neon pulse (only on the card) */
+    @keyframes softNeonPulse {
+      0% { box-shadow: 0 0 0 1px rgba(0, 255, 200, 0.15), 0 0 30px rgba(0, 255, 200, 0.2), 0 20px 40px -10px #000, inset 0 0 40px rgba(0, 255, 200, 0.08); }
+      50% { box-shadow: 0 0 0 1px rgba(0, 255, 200, 0.3), 0 0 45px rgba(0, 255, 200, 0.35), 0 20px 40px -10px #000, inset 0 0 50px rgba(0, 255, 200, 0.15); }
+      100% { box-shadow: 0 0 0 1px rgba(0, 255, 200, 0.15), 0 0 30px rgba(0, 255, 200, 0.2), 0 20px 40px -10px #000, inset 0 0 40px rgba(0, 255, 200, 0.08); }
+    }
+
+    .india-clock {
+      animation: softNeonPulse 4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="india-clock">
+    <h2><time id="india-time"></time></h2>
+    <div><time id="india-date"></time> (IST)</div>
+    <div>India</div>
+  </div>
+
+  <script>
+    (function() {
+      const timeEl = document.getElementById("india-time");
+      const dateEl = document.getElementById("india-date");
+      const timeZone = "Asia/Kolkata";
+
+      function updateClock() {
+        const now = new Date();
+
+        // Time with lowercase am/pm and glowing neon style
+        const timeParts = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).formatToParts(now);
+
+        const get = type => timeParts.find(part => part.type === type).value;
+        const hour = get("hour");
+        const minute = get("minute");
+        const second = get("second");
+        const dayPeriod = get("dayPeriod").toLowerCase(); // am / pm
+
+        timeEl.textContent = `${hour}:${minute}:${second} ${dayPeriod}`;
+
+        // Date in British format (day month year)
+        dateEl.textContent = new Intl.DateTimeFormat("en-GB", {
+          timeZone,
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+      }
+
+      // Initial update
+      updateClock();
+
+      // Update every second — but sync to the next second
+      const interval = setInterval(updateClock, 1000);
+
+      // Optional: clean up on page unload (not necessary but tidy)
+      window.addEventListener('beforeunload', () => clearInterval(interval));
+    })();
+  </script>
+</body>
+</html>
